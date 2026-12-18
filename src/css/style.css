@@ -6,6 +6,7 @@
 
 html, body {
     height: 100%;
+    background-color: #f1d8b7;
 }
 
 main {
@@ -21,7 +22,45 @@ section {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 16px;
-    padding: 64px 32px;
+    gap: 20px;
+    padding: 72px 44px;
     border-radius: 16px;
+    background-color: #fff;
 }
+
+div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+a {
+    text-align: center;
+    padding: 8px 12px;
+    text-decoration: none;
+    border-radius: 4px;
+    border: grey 1px solid;
+    color: #000;
+
+}
+
+#a-home {
+    border: none;
+    font-weight: bold;
+    background-color: #0c9a9a;
+    color: #fff;
+}
+
+a:hover {
+    font-weight: bold;
+    background-color: #0c689a;
+    color: #fff;
+}
+
+#a-home:hover {
+    font-weight: bold;
+    background-color: #0c689a;
+    color: #fff;
+}
+
