@@ -1,0 +1,109 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    background: linear-gradient(45deg, #FCE7F3, #F2E6F7, #FDEBD9);
+}
+
+h1 {
+    padding: 40px 20px 20px 28px;
+}
+
+.sect-style {
+    position: relative;
+}
+
+h1 {
+    color: #793477;
+}
+
+#add-btn {
+    position: absolute;
+    background-color: #A83E9B;
+    color: #fff;
+    font-weight: bold;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    top: -30px;
+    right: 20px;
+}
+
+ul {
+    padding: 8px 20px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px
+}
+
+.li-style {
+    padding: 20px 18px;
+    border: 1px solid #EDE0E9;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #FFFFFF;
+}
+
+.text-div-style {
+    display: flex;
+    gap: 16px;
+    flex: 1;
+}
+
+.id-span-style {
+    flex: 1;
+    color: #A83E9B;
+}
+
+.title-p-style {
+    flex: 2;
+    color: #392638;
+    font-weight: bold;
+}
+
+.category-div-style {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.cat-or-num-span-style {
+    width: fit-content;
+    color: #BE4482;
+    background-color: #FBE2EC;
+    text-align: center;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+
+}
+
+.btn-div-style {
+    display: flex;
+    gap: 4px;
+}
+
+.btn {
+    padding: 4px 8px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.remove-btn {
+    border: none;
+    color: #FFF0DF;
+    background-color: #D96B20;
+}
+
+.edit-btn {
+    border: 1px solid #E5C5E2;
+    color: #A83E9B;
+    background-color: #F0E2F2;
+}
