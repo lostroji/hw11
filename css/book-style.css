@@ -78,7 +78,7 @@ ul {
     color: #BE4482;
     background-color: #FBE2EC;
     text-align: center;
-    padding: 4px 8px;
+    padding: 6px 10px;
     border-radius: 20px;
     font-weight: 600;
     font-size: 14px;
@@ -106,4 +106,54 @@ ul {
     border: 1px solid #E5C5E2;
     color: #A83E9B;
     background-color: #F0E2F2;
+}
+
+#add-form-dialog {
+    border: 3px solid #d7a2be;
+    border-radius: 16px;
+    width: 400px;
+    margin: auto;
+    padding: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-weight: bold;
+}
+
+input {
+    padding: 8px;
+    border: 1px solid #E5C5E2;
+    background-color: #FCF6FA;
+    border-radius: 6px;
+}
+
+input:focus {
+    border: 1px solid #A83E9B;
+}
+
+.input-div-style {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.add-btn {
+    color: #fff;
+    background-color: #A83E9B;
+    font-weight: bold;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+}
+
+#close-btn {
+    color: #B85C24;
+    background-color: #FFF0DF;
+    font-weight: bold;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
 }

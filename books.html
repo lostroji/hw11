@@ -1,34 +1,50 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-    <link rel="stylesheet" href="./css/book-style.css">
-</head>
-<body>
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Title</title>
+        <link rel="stylesheet" href="./css/book-style.css">
+    </head>
+    <body>
 
-<main>
-    <header>
-        <h1>Book list</h1>
-    </header>
-
-
-    <section class="sect-style">
-        <button id="add-btn">+ Add Item</button>
-        <ul id="ul-books">
-
-        </ul>
-    </section>
-
-    <dialog id="form-add">
-        <p>Hello! I am a dialog.</p>
-        <button id="closeBtn">Close</button>
-    </dialog>
-</main>
+    <main>
+        <header>
+            <h1>Book list</h1>
+        </header>
 
 
+        <section class="sect-style">
+            <button id="add-btn" command="show-modal" commandfor="add-form-dialog">+ Add Item</button>
+            <ul id="ul-books">
 
-<script src="./dist/app.js" type="module"></script>
+            </ul>
+        </section>
 
-</body>
-</html>
+        <section class="dialog-sect">
+            <dialog id="add-form-dialog">
+                <form>
+                    <div class="input-div-style">
+                        <label for="title-input">Title</label>
+                        <input id="title-input" name="title-input" type="text">
+                    </div>
+                    <div class="input-div-style">
+                        <label for="Category-input">Category</label>
+                        <input id="Category-input" name="Category-input" type="text">
+                    </div>
+
+                    <div class="btn-div-style">
+                        <button id="submit-btn" class="add-btn">+ Add</button>
+                        <button id="close-btn" command="close" commandfor="add-form-dialog">x Close</button>
+                    </div>
+                </form>
+
+
+            </dialog>
+        </section>
+    </main>
+
+
+    <script src="./dist/app.js" type="module"></script>
+
+    </body>
+    </html>
