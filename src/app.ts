@@ -1,12 +1,11 @@
 import {renderItems} from "./list-renderer.js";
 import {postItems, deleteItems, putItems} from "./api-services.js";
 
-
-const status: STATUS = {state: "idle"}
 const bookEndPoint: END_POINT = "books"
+let editingId: string | null = null
+let deletingId: string | null = null
 
 const ulItem = document.getElementById("ul-books")
-const addBtn = document.getElementById("add-btn")
 const addFormDialog = document.getElementById("add-form-dialog") as HTMLDialogElement
 const closeBtn = document.getElementById("close-btn")
 const form = document.getElementById("form")
@@ -26,10 +25,35 @@ saveChangesBtn.type = "button"
 renderItems(bookEndPoint).then()
 
 
+yesBtn?.addEventListener("click", async event => {
+    if (!deletingId) return
+    removeDialog.close()
+    const success = await deleteItems(bookEndPoint, deletingId)
+    if (success) {
+        await renderItems(bookEndPoint)
+    }
+    deletingId = null
+})
+noBtn?.addEventListener("click", event => {
+    removeDialog.close()
+    deletingId = null
+})
+saveChangesBtn?.addEventListener("click", async event => {
+    if (!editingId) return
+    const success = await putItems(bookEndPoint, editingId, titleInput.value, catInput.value)
+    if (success) {
+        await renderItems(bookEndPoint)
+    }
+    addFormDialog.close()
+
+    saveChangesBtn.replaceWith(submitBtn)
+    editingId = null
+})
 closeBtn?.addEventListener("click", event => {
     titleInput.value = ""
     catInput.value = ""
     addFormDialog?.close()
+    editingId = null
 })
 
 
@@ -45,11 +69,6 @@ form?.addEventListener("submit", async event => {
 })
 
 
-window.addEventListener("click", event => {
-    console.log(event.target)
-})
-
-
 ulItem?.addEventListener("click", async event => {
 
     console.log("OPENED")
@@ -61,45 +80,19 @@ ulItem?.addEventListener("click", async event => {
     if (!btn || !ulItem.contains(btn)) return
 
     const liRow = btn.closest("li")
-    const id = liRow?.dataset.id
-    if (!id || !removeDialog || !yesBtn || !noBtn) return
+    if (!liRow) return
 
     if (btn.dataset.action === "remove") {
-        console.log("OPENED")
+        deletingId = liRow?.dataset.id ?? null
         removeDialog.showModal()
-        yesBtn?.addEventListener("click", async event => {
-            removeDialog.close()
-            const success = await deleteItems(bookEndPoint, id)
-            if (success) {
-                await renderItems(bookEndPoint)
-            }
-        })
-        noBtn?.addEventListener("click", event => {
-            removeDialog.close()
-        })
     }
 
     if (btn.dataset.action === "edit") {
-        if (!id) return
-        const title = liRow.children[0]?.children[1]?.textContent ?? ""
-        const category = liRow.children[1]?.textContent ?? ""
+        editingId = liRow?.dataset.id ?? null
         addFormDialog.showModal()
         submitBtn?.replaceWith(saveChangesBtn)
-        titleInput.value = title
-        catInput.value = category
-
-        saveChangesBtn?.addEventListener("click", async event => {
-            const success = await putItems(bookEndPoint, id, titleInput.value, catInput.value)
-            if (success) {
-                await renderItems(bookEndPoint)
-            }
-            addFormDialog.close()
-
-            saveChangesBtn.replaceWith(submitBtn)
-        })
+        titleInput.value = liRow?.children[0]?.children[1]?.textContent ?? ""
+        catInput.value = liRow?.children[1]?.textContent ?? ""
     }
 })
-
-
-
 

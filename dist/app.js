@@ -2,6 +2,7 @@ import { renderItems } from "./list-renderer.js";
 import { postItems, deleteItems, putItems } from "./api-services.js";
 const status = { state: "idle" };
 const bookEndPoint = "books";
+let id = null;
 const ulItem = document.getElementById("ul-books");
 const addBtn = document.getElementById("add-btn");
 const addFormDialog = document.getElementById("add-form-dialog");
@@ -19,10 +20,36 @@ saveChangesBtn.className = "add-btn";
 saveChangesBtn.dataset.action = "save-changes";
 saveChangesBtn.type = "button";
 renderItems(bookEndPoint).then();
+yesBtn?.addEventListener("click", async (event) => {
+    if (!id)
+        return;
+    removeDialog.close();
+    const success = await deleteItems(bookEndPoint, id);
+    if (success) {
+        await renderItems(bookEndPoint);
+    }
+    id = null;
+});
+noBtn?.addEventListener("click", event => {
+    removeDialog.close();
+    id = null;
+});
+saveChangesBtn?.addEventListener("click", async (event) => {
+    if (!id)
+        return;
+    const success = await putItems(bookEndPoint, id, titleInput.value, catInput.value);
+    if (success) {
+        await renderItems(bookEndPoint);
+    }
+    addFormDialog.close();
+    saveChangesBtn.replaceWith(submitBtn);
+    id = null;
+});
 closeBtn?.addEventListener("click", event => {
     titleInput.value = "";
     catInput.value = "";
     addFormDialog?.close();
+    id = null;
 });
 form?.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -34,9 +61,6 @@ form?.addEventListener("submit", async (event) => {
     titleInput.value = "";
     catInput.value = "";
 });
-window.addEventListener("click", event => {
-    console.log(event.target);
-});
 ulItem?.addEventListener("click", async (event) => {
     console.log("OPENED");
     if (!(event.target instanceof Element))
@@ -45,40 +69,18 @@ ulItem?.addEventListener("click", async (event) => {
     if (!btn || !ulItem.contains(btn))
         return;
     const liRow = btn.closest("li");
-    const id = liRow?.dataset.id;
-    if (!id || !removeDialog || !yesBtn || !noBtn)
+    if (!liRow)
         return;
     if (btn.dataset.action === "remove") {
-        console.log("OPENED");
+        id = liRow?.dataset.id ?? null;
         removeDialog.showModal();
-        yesBtn?.addEventListener("click", async (event) => {
-            removeDialog.close();
-            const success = await deleteItems(bookEndPoint, id);
-            if (success) {
-                await renderItems(bookEndPoint);
-            }
-        });
-        noBtn?.addEventListener("click", event => {
-            removeDialog.close();
-        });
     }
     if (btn.dataset.action === "edit") {
-        if (!id)
-            return;
-        const title = liRow.children[0]?.children[1]?.textContent ?? "";
-        const category = liRow.children[1]?.textContent ?? "";
+        id = liRow?.dataset.id ?? null;
         addFormDialog.showModal();
         submitBtn?.replaceWith(saveChangesBtn);
-        titleInput.value = title;
-        catInput.value = category;
-        saveChangesBtn?.addEventListener("click", async (event) => {
-            const success = await putItems(bookEndPoint, id, titleInput.value, catInput.value);
-            if (success) {
-                await renderItems(bookEndPoint);
-            }
-            addFormDialog.close();
-            saveChangesBtn.replaceWith(submitBtn);
-        });
+        titleInput.value = liRow?.children[0]?.children[1]?.textContent ?? "";
+        catInput.value = liRow?.children[1]?.textContent ?? "";
     }
 });
 //# sourceMappingURL=app.js.map
