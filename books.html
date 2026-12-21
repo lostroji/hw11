@@ -1,50 +1,69 @@
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <title>Title</title>
-        <link rel="stylesheet" href="./css/book-style.css">
-    </head>
-    <body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="./css/book-style.css">
+</head>
+<body>
 
-    <main>
-        <header>
-            <h1>Book list</h1>
-        </header>
+<div class="loading-div" id="loading-div">
+    <p>Loading...</p>
+</div>
 
+<header>
+    <h1>Book list</h1>
+    <div class="btn-div-style">
+        <button id="retry-btn">Retry</button>
+        <span id="report-p" class=report-p-style>Successful!</span>
+    </div>
+</header>
 
-        <section class="sect-style">
-            <button id="add-btn" command="show-modal" commandfor="add-form-dialog">+ Add Item</button>
-            <ul id="ul-books">
+<main>
 
-            </ul>
-        </section>
+    <section class="sect-style">
+        <button id="add-btn" command="show-modal" commandfor="add-form-dialog">+ Add Item</button>
+        <ul id="ul-books">
 
-        <section class="dialog-sect">
-            <dialog id="add-form-dialog">
-                <form>
-                    <div class="input-div-style">
-                        <label for="title-input">Title</label>
-                        <input id="title-input" name="title-input" type="text">
-                    </div>
-                    <div class="input-div-style">
-                        <label for="Category-input">Category</label>
-                        <input id="Category-input" name="Category-input" type="text">
-                    </div>
+        </ul>
+    </section>
 
-                    <div class="btn-div-style">
-                        <button id="submit-btn" class="add-btn">+ Add</button>
-                        <button id="close-btn" command="close" commandfor="add-form-dialog">x Close</button>
-                    </div>
-                </form>
+    <section class="dialog-sect">
 
-
-            </dialog>
-        </section>
-    </main>
+        <dialog id="remove-dialog">
+            <p>Would you like to remove this element?</p>
+            <div class="btn-div-style">
+                <button type="button" class="btn add-btn" id="yes-btn">Yes!</button>
+                <button type="button" class="btn no-btn" id="no-btn" command="close" commandfor="remove-dialog">No!</button>
+            </div>
+        </dialog>
 
 
-    <script src="./dist/app.js" type="module"></script>
+        <dialog id="add-form-dialog">
 
-    </body>
-    </html>
+            <form id="form">
+                <div class="input-div-style">
+                    <label for="title-input">Title</label>
+                    <input id="title-input" name="title-input" type="text" required>
+                </div>
+                <div class="input-div-style">
+                    <label for="cat-input">Category</label>
+                    <input id="cat-input" name="cat-input" type="text" required>
+                </div>
+
+                <div class="btn-div-style">
+                    <button id="submit-btn" type="submit" class="add-btn">+ Add</button>
+                    <button id="close-btn" type="button">x Close</button>
+                </div>
+            </form>
+
+        </dialog>
+    </section>
+
+</main>
+
+
+<script src="./dist/app.js" type="module"></script>
+
+</body>
+</html>

@@ -1,11 +1,18 @@
 import { getItems } from "./api-services.js";
+export const status = { state: "idle" };
 const ulItem = document.getElementById("ul-books");
+const loadingDiv = document.getElementById("loading-div");
+const reportP = document.getElementById("report-p");
+const retryBtn = document.getElementById("retry-btn");
+// Rendering the whole list of items
 export async function renderItems(endPoint) {
     const itemList = await getItems(endPoint) ?? [];
+    ulItem?.replaceChildren();
     itemList.forEach(item => {
         // li for each item and div for buttons
         const li = document.createElement("li");
         li.className = "li-style";
+        li.dataset.id = item.id;
         const textDiv = document.createElement("div");
         textDiv.className = "text-div-style";
         const btnDiv = document.createElement("div");
@@ -45,4 +52,44 @@ export async function renderItems(endPoint) {
         ulItem?.append(li);
     });
 }
+// UI handlers for each status
+function loadingStatusHandler(status) {
+    if (!loadingDiv)
+        return;
+    if (status.state === "loading") {
+        loadingDiv.style.visibility = "visible";
+    }
+    else {
+        loadingDiv.style.visibility = "hidden";
+    }
+}
+export function handleStatus(status) {
+    loadingStatusHandler(status);
+    if (!reportP || !retryBtn)
+        return;
+    if (status.state === "success") {
+        reportP.innerText = "Successful!";
+        reportP.style.visibility = "visible";
+        reportP.style.backgroundColor = "#c8ffd9";
+        reportP.style.color = "#0c9a9a";
+        retryBtn.style.visibility = "hidden";
+    }
+    else if (status.state === "empty") {
+        reportP.innerText = "The list is empty!";
+        reportP.style.backgroundColor = "#ffdddd";
+        reportP.style.color = "#9a0c0c";
+        reportP.style.visibility = "visible";
+        retryBtn.style.visibility = "visible";
+    }
+    else if (status.state === "error") {
+        reportP.innerText = "Error!";
+        reportP.style.backgroundColor = "#ffdddd";
+        reportP.style.color = "#9a0c0c";
+        reportP.style.visibility = "visible";
+        retryBtn.style.visibility = "visible";
+    }
+}
+retryBtn?.addEventListener("click", async (event) => {
+    await renderItems("books");
+});
 //# sourceMappingURL=list-renderer.js.map
