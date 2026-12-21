@@ -92,4 +92,4 @@ export function handleStatus(status) {
 retryBtn?.addEventListener("click", async (event) => {
     await renderItems("books");
 });
-//# sourceMappingURL=list-renderer.js.map
+//# sourceMappingURL=ui-renders.js.map

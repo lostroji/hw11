@@ -1,4 +1,4 @@
-import {handleStatus, renderItems, status} from "./list-renderer.js";
+import {handleStatus, renderItems, status} from "./ui-renders.js";
 
 const BASE_URL = "https://books-api.y55.ir"
 

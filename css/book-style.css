@@ -1,13 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+
 * {
     box-sizing: border-box;
     padding: 0;
     margin: 0;
+    font-family: 'Nunito', sans-serif;
 }
 
 header {
     display: flex;
     justify-content: space-between;
-    padding: 40px 20px 30px 28px;
+    background-color: #fff;
+    padding: 24px 28px;
+    align-items: center;
+    margin: 16px 20px;
+    border-radius: 18px;
+    box-shadow: 0 4px 14px rgba(121, 52, 119, 0.08);
+}
+
+nav {
+    display: flex;
+    gap: 6px;
+}
+
+a {
+    background-color: rgba(255, 255, 255, 0.85);
+    color: #793477;
+    text-decoration: none;
+    background-color: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(217, 117, 177, 0.25);
+    border: 2px solid #F0C1DA;
+}
+
+a:hover {
+    background-color: #d975b1;
+    color: white;
+    transition: 0.4s ease;
+}
+
+#a-books {
+    background-color: #d975b1;
+    color: white;
+    box-shadow: 0 3px 8px rgba(168, 62, 155, 0.2);
 }
 
 html {
@@ -15,20 +52,21 @@ html {
 }
 
 body {
-    min-height: 100vh;
     background: linear-gradient(200deg, #f5b5d6, #FCE7F3, #F2E6F7, #FDEBD9, #fac794);
-}
-
-.sect-style {
-    position: relative;
 }
 
 h1 {
     color: #793477;
 }
 
+.report-with-retry-sect {
+    display: flex;
+    padding: 0 20px;
+    justify-content: space-between;
+}
+
 #add-btn {
-    position: absolute;
+
     background-color: #A83E9B;
     color: #fff;
     font-weight: bold;
@@ -36,8 +74,6 @@ h1 {
     border: none;
     border-radius: 8px;
     font-size: 14px;
-    top: -30px;
-    right: 20px;
 }
 
 ul {
@@ -198,7 +234,6 @@ input:focus {
 
 .report-p-style {
     text-align: center;
-    height: fit-content;
     padding: 4px 8px;
     border-radius: 8px;
     font-weight: bold;

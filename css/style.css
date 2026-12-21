@@ -1,66 +1,95 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
 * {
+    box-sizing: border-box;
     padding: 0;
     margin: 0;
-    box-sizing: border-box;
 }
 
 html, body {
-    height: 100%;
-    background-color: #f1d8b7;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+            145deg,
+            #CDE7F5,
+            #E5F0FA,
+            #FCE7F3,
+            #F8DDEB,
+            #D9E8F8
+    );
+    font-family: 'DM Sans', sans-serif;
+    color: #34445A;
 }
 
 main {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100%;
+    min-height: 100vh;
+    padding: 30px 20px;
 }
 
 section {
-    border: 2px solid lightgray;
+    width: min(100%, 520px);
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    gap: 20px;
-    padding: 72px 44px;
-    border-radius: 16px;
-    background-color: #fff;
+    gap: 28px;
+    padding: 64px 44px;
+    border: 1px solid #DCE5F0;
+    border-radius: 24px;
+    background-color: #FFFCFE;
+    box-shadow: 0 18px 45px rgb(91 125 160 / 14%);
+}
+
+h1 {
+    font-family: 'Lora', serif;
+    font-size: 34px;
+    font-weight: 600;
+    color: #526F91;
+    text-align: center;
 }
 
 div {
+    width: 100%;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
+    flex-direction: column;
+    gap: 14px;
 }
 
 a {
+    display: block;
+    width: 100%;
     text-align: center;
-    padding: 8px 12px;
+    padding: 14px 18px;
     text-decoration: none;
-    border-radius: 4px;
-    border: grey 1px solid;
-    color: #000;
-
-}
-
-#a-home {
-    border: none;
-    font-weight: bold;
-    background-color: #0c9a9a;
-    color: #fff;
+    border-radius: 10px;
+    border: 1px solid #D5E3F1;
+    background-color: #EDF5FC;
+    color: #526F91;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 180ms ease;
 }
 
 a:hover {
-    font-weight: bold;
-    background-color: #0c689a;
+    background-color: #F8E4EF;
+    border-color: #E7BBD2;
+    color: #D98FB5;
+    transform: translateY(-2px);
+}
+
+#a-home {
+    background-color: #D98FB5;
+    border-color: #D98FB5;
     color: #fff;
 }
 
 #a-home:hover {
-    font-weight: bold;
-    background-color: #0c689a;
-    color: #fff;
+    background-color: #C477A0;
+    border-color: #C477A0;
 }
-

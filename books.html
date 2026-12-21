@@ -12,17 +12,26 @@
 </div>
 
 <header>
-    <h1>Book list</h1>
-    <div class="btn-div-style">
-        <button id="retry-btn">Retry</button>
-        <span id="report-p" class=report-p-style>Successful!</span>
-    </div>
+    <h1>Book list ✿</h1>
+    <nav class="a-div-style">
+        <a href="index.html">Home</a>
+        <a href="books.html" id="a-books">Books</a>
+        <a href="trips.html">Trips</a>
+        <a href="rooms.html">Rooms</a>
+    </nav>
 </header>
 
 <main>
+    <section class="report-with-retry-sect">
+        <div class="btn-div-style">
+            <span id="report-p" class=report-p-style>Successful!</span>
+            <button id="retry-btn">Retry</button>
+        </div>
+        <button id="add-btn" command="show-modal" commandfor="add-form-dialog">+ Add Item</button>
+    </section>
+
 
     <section class="sect-style">
-        <button id="add-btn" command="show-modal" commandfor="add-form-dialog">+ Add Item</button>
         <ul id="ul-books">
 
         </ul>
@@ -63,7 +72,7 @@
 </main>
 
 
-<script src="./dist/app.js" type="module"></script>
+<script src="./dist/books.js" type="module"></script>
 
 </body>
 </html>

@@ -1,0 +1,6 @@
+export declare function ulDelegation(ulItem: HTMLElement | null, removeDialog: HTMLDialogElement, addFormDialog: HTMLDialogElement, submitBtn: HTMLElement, saveChangesBtn: HTMLElement, titleInput: HTMLInputElement, catInput: HTMLInputElement): void;
+export declare function submitAddFormBtnListeners(endpoint: END_POINT, saveChangesBtn: HTMLElement, titleInput: HTMLInputElement, catInput: HTMLInputElement, addFormDialog: HTMLDialogElement, submitBtn: HTMLElement, closeBtn: HTMLElement | null): void;
+export declare function confirmationsBtnListeners(endpoint: END_POINT, yesBtn: HTMLElement | null, noBtn: HTMLElement | null, removeDialog: HTMLDialogElement): void;
+export declare function formListenerSetup(endPoint: END_POINT, form: HTMLElement | null, addFormDialog: HTMLDialogElement, titleInput: HTMLInputElement, catInput: HTMLInputElement): void;
+export declare function addModeSetup(addBtn: HTMLElement | null, titleInput: HTMLInputElement, catInput: HTMLInputElement, submitBtn: HTMLElement, saveChangesBtn: HTMLElement): void;
+//# sourceMappingURL=ui-listeners.d.ts.map
