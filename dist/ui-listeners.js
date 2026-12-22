@@ -2,7 +2,7 @@ import { deleteItems, postItems, putItems } from "./api-services.js";
 import { renderItems } from "./ui-renders.js";
 let deletingId = null;
 let editingId = null;
-export function ulDelegation(ulItem, removeDialog, addFormDialog, submitBtn, saveChangesBtn, titleInput, catInput) {
+export function ulDelegation(endPoint, ulItem, removeDialog, addFormDialog, submitBtn, saveChangesBtn, titleInput, catInput) {
     ulItem?.addEventListener("click", async (event) => {
         if (!(event.target instanceof Element))
             return;
@@ -19,19 +19,35 @@ export function ulDelegation(ulItem, removeDialog, addFormDialog, submitBtn, sav
         if (btn.dataset.action === "edit") {
             editingId = liRow?.dataset.id ?? null;
             titleInput.value = liRow?.children[0]?.children[1]?.textContent ?? "";
-            catInput.value = liRow?.children[1]?.textContent ?? "";
+            if (endPoint === "books") {
+                catInput.value = liRow?.children[1]?.textContent ?? "";
+            }
+            else if (endPoint === "trips") {
+                catInput.value = liRow?.children[1]?.textContent.split("$")[0] ?? "";
+            }
+            else if (endPoint === "rooms") {
+            }
             addFormDialog.showModal();
             submitBtn?.replaceWith(saveChangesBtn);
         }
     });
 }
-export function submitAddFormBtnListeners(endpoint, saveChangesBtn, titleInput, catInput, addFormDialog, submitBtn, closeBtn) {
+export function submitAddFormBtnListeners(endPoint, saveChangesBtn, titleInput, catInput, addFormDialog, submitBtn, closeBtn) {
+    let success;
     saveChangesBtn?.addEventListener("click", async (event) => {
         if (!editingId)
             return;
-        const success = await putItems(endpoint, editingId, titleInput.value, catInput.value);
+        if (endPoint === "books") {
+            success = await putItems(endPoint, editingId, titleInput.value, catInput.value);
+        }
+        else if (endPoint === "trips") {
+            success = await putItems(endPoint, editingId, titleInput.value, undefined, Number(catInput.value));
+        }
+        else if (endPoint === "rooms") {
+            success = await putItems(endPoint, editingId, titleInput.value, undefined, undefined, Number(catInput.value));
+        }
         if (success) {
-            await renderItems(endpoint);
+            await renderItems(endPoint);
         }
         addFormDialog.close();
         saveChangesBtn.replaceWith(submitBtn);
@@ -62,10 +78,19 @@ export function confirmationsBtnListeners(endpoint, yesBtn, noBtn, removeDialog)
     });
 }
 export function formListenerSetup(endPoint, form, addFormDialog, titleInput, catInput) {
+    let success;
     form?.addEventListener("submit", async (event) => {
         event.preventDefault();
         addFormDialog?.close();
-        const success = await postItems(endPoint, titleInput.value, catInput.value);
+        if (endPoint === "books") {
+            success = await postItems(endPoint, titleInput.value, catInput.value);
+        }
+        else if (endPoint === "trips") {
+            success = await postItems(endPoint, titleInput.value, undefined, Number(catInput.value));
+        }
+        else if (endPoint === "rooms") {
+            success = await postItems(endPoint, titleInput.value, undefined, undefined, Number(catInput.value));
+        }
         if (success) {
             await renderItems(endPoint);
         }

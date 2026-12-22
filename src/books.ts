@@ -35,6 +35,6 @@ formListenerSetup(bookEndPoint, form, addFormDialog, titleInput, catInput)
 
 submitAddFormBtnListeners(bookEndPoint, saveChangesBtn, titleInput, catInput, addFormDialog, submitBtn, closeBtn)
 
-ulDelegation(ulItem, removeDialog, addFormDialog, submitBtn, saveChangesBtn, titleInput, catInput)
+ulDelegation(bookEndPoint, ulItem, removeDialog, addFormDialog, submitBtn, saveChangesBtn, titleInput, catInput)
 
 addModeSetup(addBtn, titleInput, catInput, submitBtn, saveChangesBtn)

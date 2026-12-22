@@ -15,17 +15,9 @@ html {
     min-height: 100%;
 }
 
-body {
-    background: linear-gradient(200deg, #f5b5d6, #FCE7F3, #F2E6F7, #FDEBD9, #fac794);
-}
-
 main {
     flex: 1;
     min-width: 0;
-}
-
-h1 {
-    color: #793477;
 }
 
 /* =========================
@@ -36,36 +28,21 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #fff;
     padding: 24px 28px;
     margin: 16px 20px 0 20px;
     border-radius: 18px;
-    box-shadow: 0 4px 14px rgba(121, 52, 119, 0.08);
 }
 
 a {
-    color: #793477;
     text-decoration: none;
-    background-color: #fff;
     padding: 8px 12px;
     border-radius: 8px;
     font-weight: bold;
-    box-shadow: 0 3px 8px rgba(217, 117, 177, 0.25);
-    border: 2px solid #F0C1DA;
     text-align: center;
 }
 
 a:hover {
-    background-color: #d975b1;
-    color: white;
     transition: 0.4s ease;
-}
-
-#a-books {
-    background-color: #d975b1;
-    color: white;
-    box-shadow: 0 3px 8px rgba(168, 62, 155, 0.2);
-    border: 2px solid #d975b1;
 }
 
 /* =========================
@@ -77,13 +54,10 @@ a:hover {
     margin: 20px 20px 0;
     padding: 10px;
     justify-content: space-between;
-    background-color: #fff;
     border-radius: 12px;
 }
 
 #add-btn {
-    background-color: #A83E9B;
-    color: #fff;
     font-weight: bold;
     padding: 8px 12px;
     border: none;
@@ -103,15 +77,10 @@ a:hover {
 }
 
 .report-p {
-    color: #9a0c0c;
-    background-color: #ffdddd;
     visibility: hidden;
 }
 
 #retry-btn {
-    color: #B85C24;
-    background-color: #FFF0DF;
-    border: 1px solid #F3D0B0;
     padding: 4px 8px;
     border-radius: 8px;
     font-weight: bold;
@@ -122,11 +91,6 @@ a:hover {
     justify-content: center;
     align-items: center;
     height: 100%;
-}
-
-#retry-btn:hover {
-    background-color: #FCE1C8;
-    border-color: #D96B20;
 }
 
 /* =========================
@@ -142,11 +106,9 @@ ul {
 
 .li-style {
     padding: 20px 18px;
-    border: 1px solid #EDE0E9;
     border-radius: 12px;
     display: flex;
     justify-content: space-between;
-    background-color: #FFFFFF;
 }
 
 .text-div-style {
@@ -157,7 +119,6 @@ ul {
 
 .id-span-style {
     flex: 1;
-    color: #A83E9B;
     font-size: 14px;
     display: flex;
     align-items: center;
@@ -165,7 +126,6 @@ ul {
 
 .title-p-style {
     flex: 2;
-    color: #392638;
     font-weight: bold;
     display: flex;
     align-items: center;
@@ -179,8 +139,6 @@ ul {
 
 .cat-or-num-span-style {
     width: fit-content;
-    color: #BE4482;
-    background-color: #FBE2EC;
     text-align: center;
     padding: 6px 10px;
     border-radius: 20px;
@@ -203,14 +161,6 @@ ul {
 
 .remove-btn {
     border: none;
-    color: #FFF0DF;
-    background-color: #D96B20;
-}
-
-.edit-btn {
-    border: 1px solid #E5C5E2;
-    color: #A83E9B;
-    background-color: #F0E2F2;
 }
 
 /* =========================
@@ -221,7 +171,6 @@ ul {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    border: 3px solid #d7a2be;
     border-radius: 16px;
     width: 400px;
     margin: auto;
@@ -233,7 +182,6 @@ ul {
 }
 
 #add-form-dialog {
-    border: 3px solid #d7a2be;
     border-radius: 16px;
     width: 400px;
     margin: auto;
@@ -249,13 +197,7 @@ form {
 
 input {
     padding: 8px;
-    border: 1px solid #E5C5E2;
-    background-color: #FCF6FA;
     border-radius: 6px;
-}
-
-input:focus {
-    border: 1px solid #A83E9B;
 }
 
 .input-div-style {
@@ -265,8 +207,6 @@ input:focus {
 }
 
 .add-btn {
-    color: #fff;
-    background-color: #A83E9B;
     font-weight: bold;
     border: none;
     padding: 8px 12px;
@@ -275,8 +215,6 @@ input:focus {
 
 #close-btn,
 .no-btn {
-    color: #B85C24;
-    background-color: #FFF0DF;
     font-weight: bold;
     border: none;
     padding: 8px 12px;

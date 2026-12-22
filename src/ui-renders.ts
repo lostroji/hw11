@@ -36,7 +36,7 @@ export async function renderItems<T extends Book | Room | Trip>(endPoint: END_PO
         if ("category" in item) {
             catOrNumSpan.innerText = item.category               // book item
         } else if ("price" in item) {
-            catOrNumSpan.innerText = item.price.toString()       // trip item
+            catOrNumSpan.innerText = item.price.toString() + "$ dollar"      // trip item
         } else if ("capacity" in item) {
             catOrNumSpan.innerText = item.capacity.toString()    // room item
         }
