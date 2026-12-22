@@ -291,10 +291,11 @@ input {
 /* Desktop sidebar */
 
 @media (width >= 900px) {
-    .a-div-style {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4px;
+    #full-screen-div {
+        display: flex;
+        width: 100%;
+        gap: 8px;
+        padding: 20px 36px;
     }
 
     header {
@@ -302,11 +303,19 @@ input {
         align-items: flex-start;
         gap: 20px;
         height: 300px;
+        padding: 32px;
+        margin: 16px 0 0;
     }
 
-    #full-screen-div {
-        display: flex;
-        width: 100%;
+    main {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .a-div-style {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
     }
 }
 

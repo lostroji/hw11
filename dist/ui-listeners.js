@@ -1,8 +1,24 @@
 import { deleteItems, postItems, putItems } from "./api-services.js";
-import { renderItems } from "./ui-renders.js";
+import { renderItems, retryFetchData } from "./ui-renders.js";
+const ulItem = document.getElementById("ul-books");
+const form = document.getElementById("form");
+const titleInput = document.getElementById("title-input");
+const catInput = document.getElementById("cat-input");
+const yesBtn = document.getElementById("yes-btn");
+const noBtn = document.getElementById("no-btn");
+const addBtn = document.getElementById("add-btn");
+const closeBtn = document.getElementById("close-btn");
+const saveChangesBtn = document.createElement("button");
+const submitBtn = document.getElementById("submit-btn");
+saveChangesBtn.innerText = "Save changes";
+saveChangesBtn.className = "add-btn";
+saveChangesBtn.dataset.action = "save-changes";
+saveChangesBtn.type = "button";
+const removeDialog = document.getElementById("remove-dialog");
+const addFormDialog = document.getElementById("add-form-dialog");
 let deletingId = null;
 let editingId = null;
-export function ulDelegation(endPoint, ulItem, removeDialog, addFormDialog, submitBtn, saveChangesBtn, titleInput, catInput) {
+export function ulDelegation(endPoint) {
     ulItem?.addEventListener("click", async (event) => {
         if (!(event.target instanceof Element))
             return;
@@ -30,10 +46,10 @@ export function ulDelegation(endPoint, ulItem, removeDialog, addFormDialog, subm
         }
     });
 }
-export function submitAddFormBtnListeners(endPoint, saveChangesBtn, titleInput, catInput, addFormDialog, submitBtn, closeBtn) {
+export function submitAddFormBtnListeners(endPoint) {
     let success;
     saveChangesBtn?.addEventListener("click", async (event) => {
-        if (!editingId)
+        if (!editingId || !submitBtn)
             return;
         if (endPoint === "books") {
             success = await putItems(endPoint, editingId, titleInput.value, catInput.value);
@@ -52,6 +68,8 @@ export function submitAddFormBtnListeners(endPoint, saveChangesBtn, titleInput, 
         editingId = null;
     });
     closeBtn?.addEventListener("click", event => {
+        if (!submitBtn)
+            return;
         saveChangesBtn.replaceWith(submitBtn);
         titleInput.value = "";
         catInput.value = "";
@@ -59,7 +77,7 @@ export function submitAddFormBtnListeners(endPoint, saveChangesBtn, titleInput, 
         editingId = null;
     });
 }
-export function confirmationsBtnListeners(endpoint, yesBtn, noBtn, removeDialog) {
+export function confirmationsBtnListeners(endpoint) {
     yesBtn?.addEventListener("click", async (event) => {
         if (!deletingId)
             return;
@@ -75,7 +93,7 @@ export function confirmationsBtnListeners(endpoint, yesBtn, noBtn, removeDialog)
         deletingId = null;
     });
 }
-export function formListenerSetup(endPoint, form, addFormDialog, titleInput, catInput) {
+export function formListenerSetup(endPoint) {
     let success;
     form?.addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -96,7 +114,9 @@ export function formListenerSetup(endPoint, form, addFormDialog, titleInput, cat
         catInput.value = "";
     });
 }
-export function addModeSetup(addBtn, titleInput, catInput, submitBtn, saveChangesBtn) {
+export function addModeSetup() {
+    if (!submitBtn)
+        return;
     addBtn?.addEventListener("click", () => {
         titleInput.value = "";
         catInput.value = "";

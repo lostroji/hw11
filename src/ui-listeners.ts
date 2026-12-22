@@ -1,10 +1,29 @@
 import {deleteItems, postItems, putItems} from "./api-services.js";
-import {renderItems} from "./ui-renders.js";
+import {renderItems, retryFetchData} from "./ui-renders.js";
+
+const ulItem = document.getElementById("ul-books")
+const form = document.getElementById("form")
+const titleInput = document.getElementById("title-input") as HTMLInputElement
+const catInput = document.getElementById("cat-input") as HTMLInputElement
+
+const yesBtn = document.getElementById("yes-btn")
+const noBtn = document.getElementById("no-btn")
+const addBtn = document.getElementById("add-btn")
+const closeBtn = document.getElementById("close-btn")
+const saveChangesBtn = document.createElement("button")
+const submitBtn = document.getElementById("submit-btn")
+saveChangesBtn.innerText = "Save changes"
+saveChangesBtn.className = "add-btn"
+saveChangesBtn.dataset.action = "save-changes"
+saveChangesBtn.type = "button"
+
+const removeDialog = document.getElementById("remove-dialog") as HTMLDialogElement
+const addFormDialog = document.getElementById("add-form-dialog") as HTMLDialogElement
 
 let deletingId: string | null = null
 let editingId: string | null = null
 
-export function ulDelegation(endPoint: END_POINT, ulItem: HTMLElement | null, removeDialog: HTMLDialogElement, addFormDialog: HTMLDialogElement, submitBtn: HTMLElement, saveChangesBtn: HTMLElement, titleInput: HTMLInputElement, catInput: HTMLInputElement) {
+export function ulDelegation(endPoint: END_POINT) {
     ulItem?.addEventListener("click", async event => {
 
         if (!(event.target instanceof Element)) return
@@ -36,10 +55,10 @@ export function ulDelegation(endPoint: END_POINT, ulItem: HTMLElement | null, re
 
 }
 
-export function submitAddFormBtnListeners(endPoint: END_POINT, saveChangesBtn: HTMLElement, titleInput: HTMLInputElement, catInput: HTMLInputElement, addFormDialog: HTMLDialogElement, submitBtn: HTMLElement, closeBtn: HTMLElement | null) {
+export function submitAddFormBtnListeners(endPoint: END_POINT) {
     let success: boolean
     saveChangesBtn?.addEventListener("click", async event => {
-        if (!editingId) return
+        if (!editingId || !submitBtn) return
 
         if (endPoint === "books") {
             success = await putItems(endPoint, editingId, titleInput.value, catInput.value)
@@ -52,11 +71,11 @@ export function submitAddFormBtnListeners(endPoint: END_POINT, saveChangesBtn: H
             await renderItems(endPoint)
         }
         addFormDialog.close()
-
         saveChangesBtn.replaceWith(submitBtn)
         editingId = null
     })
     closeBtn?.addEventListener("click", event => {
+        if (!submitBtn) return
         saveChangesBtn.replaceWith(submitBtn)
         titleInput.value = ""
         catInput.value = ""
@@ -66,7 +85,7 @@ export function submitAddFormBtnListeners(endPoint: END_POINT, saveChangesBtn: H
 }
 
 
-export function confirmationsBtnListeners(endpoint: END_POINT, yesBtn: HTMLElement | null, noBtn: HTMLElement | null, removeDialog: HTMLDialogElement) {
+export function confirmationsBtnListeners(endpoint: END_POINT) {
     yesBtn?.addEventListener("click", async event => {
         if (!deletingId) return
         removeDialog.close()
@@ -83,7 +102,7 @@ export function confirmationsBtnListeners(endpoint: END_POINT, yesBtn: HTMLEleme
 
 }
 
-export function formListenerSetup(endPoint: END_POINT, form: HTMLElement | null, addFormDialog: HTMLDialogElement, titleInput: HTMLInputElement, catInput: HTMLInputElement) {
+export function formListenerSetup(endPoint: END_POINT) {
 
     let success: boolean
     form?.addEventListener("submit", async event => {
@@ -107,13 +126,8 @@ export function formListenerSetup(endPoint: END_POINT, form: HTMLElement | null,
 
 }
 
-export function addModeSetup(
-    addBtn: HTMLElement | null,
-    titleInput: HTMLInputElement,
-    catInput: HTMLInputElement,
-    submitBtn: HTMLElement,
-    saveChangesBtn: HTMLElement
-) {
+export function addModeSetup() {
+    if (!submitBtn) return
     addBtn?.addEventListener("click", () => {
         titleInput.value = ""
         catInput.value = ""
