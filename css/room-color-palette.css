@@ -1,0 +1,122 @@
+
+body {
+    background: linear-gradient(
+            200deg,
+            #F4B77F,
+            #F5DCCB,
+            #E7EEFF,
+            #B8D0FF,
+            #82A9F5
+    );
+}
+
+h1 {
+    color: #55458C;
+}
+
+a {
+    color: #55458C;
+    background-color: #fff;
+    box-shadow: 0 3px 8px rgba(126, 145, 210, 0.2);
+    border: 2px solid #D8D5F2;
+}
+
+a:hover {
+    background-color: #829BE0;
+    color: white;
+    border-color: #829BE0;
+}
+
+#main-a {
+    background-color: #829BE0;
+    color: white;
+    box-shadow: 0 3px 8px rgba(100, 119, 190, 0.2);
+    border-color: #829BE0;
+}
+
+header {
+    background-color: #fff;
+    box-shadow: 0 4px 14px rgba(85, 69, 140, 0.08);
+}
+
+.report-with-retry-sect {
+    background-color: #fff;
+}
+
+#add-btn {
+    background-color: #718DD8;
+    color: #fff;
+}
+
+#retry-btn {
+    color: #A66B42;
+    background-color: #FFF0E1;
+    border: 1px solid #F0D0B5;
+}
+
+#retry-btn:hover {
+    background-color: #FCE2CB;
+    border-color: #DCA77C;
+}
+
+.report-p {
+    color: #9a0c0c;
+    background-color: #ffdddd;
+}
+
+.li-style {
+    background-color: #FFFFFF;
+    border: 1px solid #E1E2F3;
+}
+
+.edit-btn {
+    border: 1px solid #C9D7F5;
+    color: #5276C2;
+    background-color: #E5EDFF;
+}
+
+.id-span-style {
+    color: #718DD8;
+}
+
+.title-p-style {
+    color: #34304D;
+}
+
+.cat-or-num-span-style {
+    color: #6555A0;
+    background-color: #EDE6FC;
+}
+
+.remove-btn {
+    color: #fff;
+    background-color: #C98755;
+}
+
+#remove-dialog {
+    border: 3px solid #E6C9B3;
+}
+
+#add-form-dialog {
+    border: 3px solid #E6C9B3;
+}
+
+input {
+    border: 1px solid #D9D5F0;
+    background-color: #FAF9FF;
+}
+
+input:focus {
+    border: 1px solid #829BE0;
+}
+
+.add-btn {
+    color: #fff;
+    background-color: #718DD8;
+}
+
+#close-btn,
+.no-btn {
+    color: #A66B42;
+    background-color: #FFF0E1;
+}

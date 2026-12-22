@@ -1,4 +1,4 @@
-import { renderItems } from "./ui-renders.js";
+import { renderItems, retryFetchData } from "./ui-renders.js";
 import { formListenerSetup, confirmationsBtnListeners, submitAddFormBtnListeners, ulDelegation, addModeSetup } from "./ui-listeners.js";
 const bookEndPoint = "books";
 const ulItem = document.getElementById("ul-books");
@@ -17,6 +17,7 @@ saveChangesBtn.innerText = "Save changes";
 saveChangesBtn.className = "add-btn";
 saveChangesBtn.dataset.action = "save-changes";
 saveChangesBtn.type = "button";
+retryFetchData(bookEndPoint);
 renderItems(bookEndPoint).then();
 confirmationsBtnListeners(bookEndPoint, yesBtn, noBtn, removeDialog);
 formListenerSetup(bookEndPoint, form, addFormDialog, titleInput, catInput);

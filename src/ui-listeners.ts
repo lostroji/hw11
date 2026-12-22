@@ -24,12 +24,10 @@ export function ulDelegation(endPoint: END_POINT, ulItem: HTMLElement | null, re
         if (btn.dataset.action === "edit") {
             editingId = liRow?.dataset.id ?? null
             titleInput.value = liRow?.children[0]?.children[1]?.textContent ?? ""
-            if (endPoint === "books") {
+            if (endPoint === "books" || endPoint === "rooms") {
                 catInput.value = liRow?.children[1]?.textContent ?? ""
             } else if (endPoint === "trips") {
                 catInput.value = liRow?.children[1]?.textContent.split("$")[0] ?? ""
-            } else if (endPoint === "rooms") {
-
             }
             addFormDialog.showModal()
             submitBtn?.replaceWith(saveChangesBtn)

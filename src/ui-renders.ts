@@ -87,7 +87,7 @@ export function handleStatus(status: STATUS) {
         reportP.style.backgroundColor = "#ffdddd"
         reportP.style.color = "#9a0c0c"
         reportP.style.visibility = "visible"
-        retryBtn.style.visibility = "visible"
+        retryBtn.style.visibility = "hidden"
     } else if (status.state === "error") {
         reportP.innerText = "Error!"
         reportP.style.backgroundColor = "#ffdddd"
@@ -97,6 +97,8 @@ export function handleStatus(status: STATUS) {
     }
 }
 
-retryBtn?.addEventListener("click", async event => {
-    await renderItems("books")
-})
+export function retryFetchData(endPoint: END_POINT) {
+    retryBtn?.addEventListener("click", async event => {
+        await renderItems(endPoint)
+    })
+}

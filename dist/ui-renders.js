@@ -79,7 +79,7 @@ export function handleStatus(status) {
         reportP.style.backgroundColor = "#ffdddd";
         reportP.style.color = "#9a0c0c";
         reportP.style.visibility = "visible";
-        retryBtn.style.visibility = "visible";
+        retryBtn.style.visibility = "hidden";
     }
     else if (status.state === "error") {
         reportP.innerText = "Error!";
@@ -89,7 +89,9 @@ export function handleStatus(status) {
         retryBtn.style.visibility = "visible";
     }
 }
-retryBtn?.addEventListener("click", async (event) => {
-    await renderItems("books");
-});
+export function retryFetchData(endPoint) {
+    retryBtn?.addEventListener("click", async (event) => {
+        await renderItems(endPoint);
+    });
+}
 //# sourceMappingURL=ui-renders.js.map
