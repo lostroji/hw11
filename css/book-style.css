@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
 
+/* =========================
+   General
+========================= */
+
 * {
     box-sizing: border-box;
     padding: 0;
@@ -7,19 +11,39 @@
     font-family: 'Nunito', sans-serif;
 }
 
+html {
+    min-height: 100%;
+}
+
+body {
+    background: linear-gradient(200deg, #f5b5d6, #FCE7F3, #F2E6F7, #FDEBD9, #fac794);
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+}
+
+h1 {
+    color: #793477;
+}
+
+/* =========================
+   Header and Navigation
+========================= */
+
 header {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     background-color: #fff;
     padding: 24px 28px;
-    align-items: center;
-    margin: 16px 20px;
+    margin: 16px 20px 0 20px;
     border-radius: 18px;
     box-shadow: 0 4px 14px rgba(121, 52, 119, 0.08);
 }
 
 a {
-    background-color: rgba(255, 255, 255, 0.85);
     color: #793477;
     text-decoration: none;
     background-color: #fff;
@@ -44,175 +68,14 @@ a:hover {
     border: 2px solid #d975b1;
 }
 
-@media (width < 300px) {
-    header {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-}
-
-@media (width < 400px) {
-    .li-style {
-        flex-direction: column;
-        align-items: flex-start;
-        position: relative;
-        gap: 16px;
-    }
-
-    .text-div-style {
-        flex-direction: column;
-    }
-
-    .category-div-style {
-        position: absolute;
-        right: 10px;
-        top: 10px;
-    }
-
-    .btn-div-style {
-        margin-left: auto;
-    }
-}
-
-@media (400 <= width < 600) {
-    .li-style {
-        align-items: center;
-    }
-}
-
-@media (width < 600px ) {
-    .a-div-style {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4px;
-    }
-}
-
-@media (600px <= width < 900px) {
-    .a-div-style {
-        display: flex;
-        gap: 6px;
-    }
-
-    .li-style {
-        align-items: center;
-    }
-
-}
-
-@media (width >= 900px) {
-    .a-div-style {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4px;
-    }
-
-    header {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-        height: 300px;
-    }
-
-    #full-screen-div {
-        display: flex;
-        width: 100%;
-    }
-
-    .li-style {
-        align-items: center;
-    }
-}
-
-@media (width < 1000px) {
-    ul {
-        display: flex;
-        flex-direction: column;
-        gap: 12px
-    }
-}
-
-@media (1000px <= width < 1100px) {
-    .li-style {
-        flex-direction: column;
-        align-items: flex-start;
-        position: relative;
-        gap: 16px;
-    }
-
-    .text-div-style {
-        flex-direction: column;
-    }
-
-    .category-div-style {
-        position: absolute;
-        right: 10px;
-        top: 10px;
-    }
-
-    .btn-div-style {
-        margin-left: auto;
-    }
-
-    ul {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-    }
-}
-
-@media (1100px <= width) {
-    ul {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 12px;
-    }
-
-    .li-style {
-        flex-direction: column;
-        align-items: flex-start;
-        position: relative;
-        gap: 16px;
-    }
-
-    .text-div-style {
-        flex-direction: column;
-    }
-
-    .category-div-style {
-        position: absolute;
-        right: 10px;
-        top: 10px;
-    }
-
-    .btn-div-style {
-        margin-left: auto;
-    }
-}
-
-html {
-    min-height: 100%;
-}
-
-body {
-    background: linear-gradient(200deg, #f5b5d6, #FCE7F3, #F2E6F7, #FDEBD9, #fac794);
-}
-
-main {
-    flex: 1;
-    min-width: 0;
-}
-
-h1 {
-    color: #793477;
-}
+/* =========================
+   Report and Add Button
+========================= */
 
 .report-with-retry-sect {
     display: flex;
-    margin: 20px 20px 0 20px;
-    padding: 10px 10px;
+    margin: 20px 20px 0;
+    padding: 10px;
     justify-content: space-between;
     background-color: #fff;
     border-radius: 12px;
@@ -228,8 +91,53 @@ h1 {
     font-size: 14px;
 }
 
+.report-p-style {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    height: 100%;
+}
+
+.report-p {
+    color: #9a0c0c;
+    background-color: #ffdddd;
+    visibility: hidden;
+}
+
+#retry-btn {
+    color: #B85C24;
+    background-color: #FFF0DF;
+    border: 1px solid #F3D0B0;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+#retry-btn:hover {
+    background-color: #FCE1C8;
+    border-color: #D96B20;
+}
+
+/* =========================
+   List and Cards
+========================= */
+
 ul {
-    padding: 8px 20px 20px 20px;
+    padding: 8px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .li-style {
@@ -278,15 +186,9 @@ ul {
     border-radius: 20px;
     font-weight: 600;
     font-size: 14px;
-
 }
 
-.btn-div-style {
-    display: flex;
-    gap: 4px;
-    align-items: center;
-}
-
+.btn-div-style,
 .btn-div-dia-style {
     display: flex;
     gap: 4px;
@@ -310,6 +212,10 @@ ul {
     color: #A83E9B;
     background-color: #F0E2F2;
 }
+
+/* =========================
+   Dialogs and Forms
+========================= */
 
 #remove-dialog {
     display: flex;
@@ -367,7 +273,8 @@ input:focus {
     border-radius: 4px;
 }
 
-#close-btn {
+#close-btn,
+.no-btn {
     color: #B85C24;
     background-color: #FFF0DF;
     font-weight: bold;
@@ -375,6 +282,10 @@ input:focus {
     padding: 8px 12px;
     border-radius: 4px;
 }
+
+/* =========================
+   Loading Overlay
+========================= */
 
 .loading-div {
     position: fixed;
@@ -392,50 +303,123 @@ input:focus {
     z-index: 1;
 }
 
-.report-p-style {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 4px 8px;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 14px;
-    height: 100%;
+/* =========================
+   Responsive Layout
+========================= */
+
+/* Small screens */
+
+@media (width < 300px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
 }
 
-.report-p {
-    color: #9a0c0c;
-    background-color: #ffdddd;
-    visibility: hidden;
+@media (width < 400px) {
+    .li-style {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
 
-#retry-btn {
-    color: #B85C24;
-    background-color: #FFF0DF;
-    border: 1px solid #F3D0B0;
-    padding: 4px 8px;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 13px;
-    cursor: pointer;
-    visibility: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
+/* Navigation: small screens */
+
+@media (width < 600px) {
+    .a-div-style {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+    }
 }
 
-#retry-btn:hover {
-    background-color: #FCE1C8;
-    border-color: #D96B20;
+/* Navigation: medium screens */
+
+@media (600px <= width < 900px) {
+    .a-div-style {
+        display: flex;
+        gap: 6px;
+    }
 }
 
+/* Horizontal cards: medium screens */
 
-.no-btn {
-    color: #B85C24;
-    background-color: #FFF0DF;
-    font-weight: bold;
-    border: none;
-    padding: 8px 12px;
-    border-radius: 4px;
+@media (400px <= width < 1000px) {
+    .li-style {
+        align-items: center;
+    }
+}
+
+/* Desktop sidebar */
+
+@media (width >= 900px) {
+    .a-div-style {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        height: 300px;
+    }
+
+    #full-screen-div {
+        display: flex;
+        width: 100%;
+    }
+}
+
+/* Single-column list */
+
+@media (width < 1000px) {
+    ul {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+/* Vertical cards: small and large layouts */
+
+@media (width < 400px), (width >= 1000px) {
+    .li-style {
+        flex-direction: column;
+        align-items: flex-start;
+        position: relative;
+        gap: 16px;
+    }
+
+    .text-div-style {
+        flex-direction: column;
+    }
+
+    .category-div-style {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+    }
+
+    .btn-div-style {
+        margin-left: auto;
+    }
+}
+
+/* Two-column layout */
+
+@media (1000px <= width < 1100px) {
+    ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Three-column layout */
+
+@media (width >= 1100px) {
+    ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
 }
